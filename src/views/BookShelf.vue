@@ -22,9 +22,12 @@ const cats = computed(() => {
       count: books.filter((b) => b.cat === k).length,
     }))
 })
-const filtered = computed(() =>
-  active.value === 'all' ? books : books.filter((b) => b.cat === active.value),
-)
+// 数组顺序即添加顺序（NO.01 最早 → NO.38 最新）；书架按添加时间倒序展示。
+// 用 slice() 复制后再反转，避免改动数据源影响书页按 slug 查找与新书追加约定。
+const filtered = computed(() => {
+  const list = active.value === 'all' ? books : books.filter((b) => b.cat === active.value)
+  return list.slice().reverse()
+})
 const total = books.length
 
 function setCat(k: string) {
